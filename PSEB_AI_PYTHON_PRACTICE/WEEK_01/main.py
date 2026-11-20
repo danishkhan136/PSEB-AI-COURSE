@@ -244,19 +244,50 @@ import string
 # same, and remove basic punctuation before counting. Store the results in a dictionary and display the words from highest frequency to 
 # lowest frequency.
 
-paragraph=input("enter the para : ").lower()
-words=paragraph.split();
-frequency = {};
-for element in words:
-    clean_word=element.strip(string.punctuation);
-    if clean_word == "":
-        continue
-    if clean_word not in frequency:
-        frequency[clean_word]=1;
-    else:
-        frequency[clean_word] +=1;
-print(frequency);
-# print(frequency.items())
-sorted_words=sorted(frequency.items(),key=lambda item: item[1],reverse=True)
-for elements in sorted_words:
-    print(elements[0],":",elements[1]);
+# paragraph=input("enter the para : ").lower()
+# words=paragraph.split();
+# frequency = {};
+# for element in words:
+#     clean_word=element.strip(string.punctuation);
+#     if clean_word == "":
+#         continue
+#     if clean_word not in frequency:
+#         frequency[clean_word]=1;
+#     else:
+#         frequency[clean_word] +=1;
+# print(frequency);
+# # print(frequency.items())
+# sorted_words=sorted(frequency.items(),key=lambda item: item[1],reverse=True)
+# for elements in sorted_words:
+#     print(elements[0],":",elements[1]);
+
+# 13. [Intermediate] Mini Student Gradebook
+# Create a dictionary containing at least five student names and their marks. Calculate the class average, identify the student with the 
+# highest marks, and display the names and marks of students who scored below the average. Make sure the output is clear and readable.
+
+students={
+    "ali" : 80,
+    "Danish" : 70,
+    "baki" : 40,
+    "shiza" : 45,
+    "yasir" : 85
+}
+total_marks =0;
+for elements in students.values():
+    total_marks += elements;
+average=total_marks/len(students);
+print(average);
+print("Below Average Students :")
+for element in students.items():
+    if(element[1]<average):
+        print(element[0],":",element[1]);
+# names = iter(students);
+# first_student=next(names)
+first_student = next(iter(students));
+top_student= first_student
+highest_marks=students[first_student];
+for element in students.items():
+    if(element[1]>highest_marks):
+        highest_marks= element[1]
+        top_student=element[0];
+print(f"Top student: {top_student}, Marks: {highest_marks}")
