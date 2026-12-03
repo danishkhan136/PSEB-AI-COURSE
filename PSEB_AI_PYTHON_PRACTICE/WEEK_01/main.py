@@ -262,32 +262,64 @@ import string
 #     print(elements[0],":",elements[1]);
 
 # 13. [Intermediate] Mini Student Gradebook
+
 # Create a dictionary containing at least five student names and their marks. Calculate the class average, identify the student with the 
 # highest marks, and display the names and marks of students who scored below the average. Make sure the output is clear and readable.
 
-students={
-    "ali" : 80,
-    "Danish" : 70,
-    "baki" : 40,
-    "shiza" : 45,
-    "yasir" : 85
-}
-total_marks =0;
-for elements in students.values():
-    total_marks += elements;
-average=total_marks/len(students);
-print(average);
-print("Below Average Students :")
-for element in students.items():
-    if(element[1]<average):
-        print(element[0],":",element[1]);
-# names = iter(students);
-# first_student=next(names)
-first_student = next(iter(students));
-top_student= first_student
-highest_marks=students[first_student];
-for element in students.items():
-    if(element[1]>highest_marks):
-        highest_marks= element[1]
-        top_student=element[0];
-print(f"Top student: {top_student}, Marks: {highest_marks}")
+# students={
+#     "ali" : 80,
+#     "Danish" : 70,
+#     "baki" : 40,
+#     "shiza" : 45,
+#     "yasir" : 85
+# }
+# total_marks =0;
+# for elements in students.values():
+#     total_marks += elements;
+# average=total_marks/len(students);
+# print(average);
+# print("Below Average Students :")
+# for element in students.items():
+#     if(element[1]<average):
+#         print(element[0],":",element[1]);
+# # names = iter(students);
+# # first_student=next(names)
+# first_student = next(iter(students));
+# top_student= first_student
+# highest_marks=students[first_student];
+# for element in students.items():
+#     if(element[1]>highest_marks):
+#         highest_marks= element[1]
+#         top_student=element[0];
+# print(f"Top student: {top_student}, Marks: {highest_marks}")
+
+# 14. [Intermediate] Student Marks Average
+
+# Create a dictionary containing at least five student names and their marks. Calculate the class average, identify the student with the 
+# highest marks, and display the names and marks of students who scored below the average. Make sure the output is clear and readable.
+
+no_of_expenses= int(input("enter number of expenses :"));
+expenses={}
+for i in range(no_of_expenses):
+    Category= input("enter category :")
+    amount= float(input("enter the amount :"))
+    if Category in expenses:
+       expenses[Category]=expenses[Category]+amount;
+    else:
+        expenses[Category]= amount
+total_spending=0;
+for category in expenses.values():
+    total_spending += category
+print(f"Total spending is {total_spending}");
+if expenses:
+    average_spending = total_spending / len(expenses);
+    print(f"The average spending is {average_spending}");
+    highest_category = next(iter(expenses))
+    highest_spending = expenses[highest_category]
+
+    for item in expenses.items():
+        if item[1] > highest_spending:
+            highest_spending = item[1]
+            highest_category = item[0]
+
+    print(f"Highest spending: {highest_category} ({item[highest_spending]})")
