@@ -298,28 +298,70 @@ import string
 # Create a dictionary containing at least five student names and their marks. Calculate the class average, identify the student with the 
 # highest marks, and display the names and marks of students who scored below the average. Make sure the output is clear and readable.
 
-no_of_expenses= int(input("enter number of expenses :"));
-expenses={}
-for i in range(no_of_expenses):
-    Category= input("enter category :")
-    amount= float(input("enter the amount :"))
-    if Category in expenses:
-       expenses[Category]=expenses[Category]+amount;
-    else:
-        expenses[Category]= amount
-total_spending=0;
-for category in expenses.values():
-    total_spending += category
-print(f"Total spending is {total_spending}");
-if expenses:
-    average_spending = total_spending / len(expenses);
-    print(f"The average spending is {average_spending}");
-    highest_category = next(iter(expenses))
-    highest_spending = expenses[highest_category]
+# no_of_expenses= int(input("enter number of expenses :"));
+# expenses={}
+# for i in range(no_of_expenses):
+#     Category= input("enter category :")
+#     amount= float(input("enter the amount :"))
+#     if Category in expenses:
+#        expenses[Category]=expenses[Category]+amount;
+#     else:
+#         expenses[Category]= amount
+# total_spending=0;
+# for category in expenses.values():
+#     total_spending += category
+# print(f"Total spending is {total_spending}");
+# if expenses:
+#     average_spending = total_spending / len(expenses);
+#     print(f"The average spending is {average_spending}");
+#     highest_category = next(iter(expenses))
+#     highest_spending = expenses[highest_category]
 
-    for item in expenses.items():
-        if item[1] > highest_spending:
-            highest_spending = item[1]
-            highest_category = item[0]
+#     for item in expenses.items():
+#         if item[1] > highest_spending:
+#             highest_spending = item[1]
+#             highest_category = item[0]
 
-    print(f"Highest spending: {highest_category} ({item[highest_spending]})")
+#     print(f"Highest spending: {highest_category} ({item[highest_spending]})")
+
+
+# 15. [Intermediate] Password Strength Checker
+
+# Ask the user to enter a password. Check whether it has at least eight characters, an uppercase letter, a lowercase letter, a number, 
+# and a special character. Award one point for each condition met. Display the password strength as Weak (0–2 points), Medium
+# (3–4 points), or Strong (5 points).
+
+password = input("Enter your password : ");
+counter= 0;
+if len(password)>=8:
+    counter +=1
+has_upper=False;
+has_lower=False;
+has_digit=False;
+has_special=False;
+
+for char in password:
+    if char.isupper():
+        has_upper=True
+    elif char.islower():
+        has_lower=True
+    elif char.isdigit():
+        has_digit = True
+    elif not char.isalnum() and char != " ":
+        has_special = True
+
+if has_upper:
+    counter +=1;
+if has_lower:
+    counter +=1;
+if has_digit:
+    counter +=1;
+if has_special:
+    counter +=1;
+
+if counter <= 2:
+    print("Weak")
+elif counter <=4:
+    print("Normal")
+else:
+    print("Strong")
