@@ -293,10 +293,11 @@ import string
 #         top_student=element[0];
 # print(f"Top student: {top_student}, Marks: {highest_marks}")
 
-# 14. [Intermediate] Student Marks Average
+# 14. [Intermediate] Monthly Expense Tracker
 
-# Create a dictionary containing at least five student names and their marks. Calculate the class average, identify the student with the 
-# highest marks, and display the names and marks of students who scored below the average. Make sure the output is clear and readable.
+# Build a simple expense tracker. Ask the user how many expense entries they want to record. For each entry, ask for a category (such as 
+# food, transport, or bills) and an amount. Store the data in a dictionary, adding amounts when a category is entered more than once. At 
+# the end, display total spending, average spending per category, and the category with the highest expense
 
 # no_of_expenses= int(input("enter number of expenses :"));
 # expenses={}
@@ -331,37 +332,88 @@ import string
 # and a special character. Award one point for each condition met. Display the password strength as Weak (0–2 points), Medium
 # (3–4 points), or Strong (5 points).
 
-password = input("Enter your password : ");
-counter= 0;
-if len(password)>=8:
-    counter +=1
-has_upper=False;
-has_lower=False;
-has_digit=False;
-has_special=False;
+# password = input("Enter your password : ");
+# counter= 0;
+# if len(password)>=8:
+#     counter +=1
+# has_upper=False;
+# has_lower=False;
+# has_digit=False;
+# has_special=False;
 
-for char in password:
-    if char.isupper():
-        has_upper=True
-    elif char.islower():
-        has_lower=True
-    elif char.isdigit():
-        has_digit = True
-    elif not char.isalnum() and char != " ":
-        has_special = True
+# for char in password:
+#     if char.isupper():
+#         has_upper=True
+#     elif char.islower():
+#         has_lower=True
+#     elif char.isdigit():
+#         has_digit = True
+#     elif not char.isalnum() and char != " ":
+#         has_special = True
 
-if has_upper:
-    counter +=1;
-if has_lower:
-    counter +=1;
-if has_digit:
-    counter +=1;
-if has_special:
-    counter +=1;
+# if has_upper:
+#     counter +=1;
+# if has_lower:
+#     counter +=1;
+# if has_digit:
+#     counter +=1;
+# if has_special:
+#     counter +=1;
 
-if counter <= 2:
-    print("Weak")
-elif counter <=4:
-    print("Normal")
-else:
-    print("Strong")
+# if counter <= 2:
+#     print("Weak")
+# elif counter <=4:
+#     print("Normal")
+# else:
+#     print("Strong")
+
+
+# 16. [Intermediate] Menu-Driven Contact Book
+
+# Create a contact book using a dictionary in which each person's name is linked to a phone number. Display a menu that lets the user 
+# add a contact, search for a contact, update a phone number, delete a contact, or exit. Keep displaying the menu until 
+# the user chooses to exit.
+
+contacts={}
+while(True):
+    print("1. Add Contact")
+    print("2. Searh Contact")
+    print("3. Update Phone Number")
+    print("4. Delete Contact")
+    print("5. Exit")
+
+    choice=int(input("Enter your Choice : "))
+
+    if choice == 1:
+        name = input("Enter Name : ").strip().lower()
+        phone = input("Enter the Contact Number : ")
+
+        if name in contacts:
+            print("Contact already exists")
+        else:
+            contacts[name] = phone
+
+    elif choice == 2:
+        Name_to_Search = input("Enter Contact Name : ").strip().lower()
+        if Name_to_Search in contacts:
+            print(f"Details : {contacts[Name_to_Search]}")
+        else:
+            print("Contact not Found in Search")
+
+    elif choice == 3:
+        Name_to_Update_Contact = input("Enter Contact Name To Update : ").strip().lower()
+        if Name_to_Update_Contact in contacts :
+            New_Number = input("Enter New Contact Number : ")
+            contacts[Name_to_Update_Contact] = New_Number
+        else:
+            print("Contact not Found For Update")
+    elif choice == 4:
+        Name_to_Delete_Contact=input("Enter Contact Name to Delete : ").strip().lower()
+        if Name_to_Delete_Contact in contacts :
+            del contacts[Name_to_Delete_Contact]
+        else:
+            print("Contact not Found")
+    elif choice == 5:
+        break
+    else:
+        print("Invalid Choice")
