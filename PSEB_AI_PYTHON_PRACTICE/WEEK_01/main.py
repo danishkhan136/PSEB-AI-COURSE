@@ -374,46 +374,81 @@ import string
 # add a contact, search for a contact, update a phone number, delete a contact, or exit. Keep displaying the menu until 
 # the user chooses to exit.
 
-contacts={}
-while(True):
-    print("1. Add Contact")
-    print("2. Searh Contact")
-    print("3. Update Phone Number")
-    print("4. Delete Contact")
-    print("5. Exit")
+# contacts={}
+# while(True):
+#     print("1. Add Contact")
+#     print("2. Searh Contact")
+#     print("3. Update Phone Number")
+#     print("4. Delete Contact")
+#     print("5. Exit")
 
-    choice=int(input("Enter your Choice : "))
+#     choice=int(input("Enter your Choice : "))
 
-    if choice == 1:
-        name = input("Enter Name : ").strip().lower()
-        phone = input("Enter the Contact Number : ")
+#     if choice == 1:
+#         name = input("Enter Name : ").strip().lower()
+#         phone = input("Enter the Contact Number : ")
 
-        if name in contacts:
-            print("Contact already exists")
-        else:
-            contacts[name] = phone
+#         if name in contacts:
+#             print("Contact already exists")
+#         else:
+#             contacts[name] = phone
 
-    elif choice == 2:
-        Name_to_Search = input("Enter Contact Name : ").strip().lower()
-        if Name_to_Search in contacts:
-            print(f"Details : {contacts[Name_to_Search]}")
-        else:
-            print("Contact not Found in Search")
+#     elif choice == 2:
+#         Name_to_Search = input("Enter Contact Name : ").strip().lower()
+#         if Name_to_Search in contacts:
+#             print(f"Details : {contacts[Name_to_Search]}")
+#         else:
+#             print("Contact not Found in Search")
 
-    elif choice == 3:
-        Name_to_Update_Contact = input("Enter Contact Name To Update : ").strip().lower()
-        if Name_to_Update_Contact in contacts :
-            New_Number = input("Enter New Contact Number : ")
-            contacts[Name_to_Update_Contact] = New_Number
-        else:
-            print("Contact not Found For Update")
-    elif choice == 4:
-        Name_to_Delete_Contact=input("Enter Contact Name to Delete : ").strip().lower()
-        if Name_to_Delete_Contact in contacts :
-            del contacts[Name_to_Delete_Contact]
-        else:
-            print("Contact not Found")
-    elif choice == 5:
-        break
+#     elif choice == 3:
+#         Name_to_Update_Contact = input("Enter Contact Name To Update : ").strip().lower()
+#         if Name_to_Update_Contact in contacts :
+#             New_Number = input("Enter New Contact Number : ")
+#             contacts[Name_to_Update_Contact] = New_Number
+#         else:
+#             print("Contact not Found For Update")
+#     elif choice == 4:
+#         Name_to_Delete_Contact=input("Enter Contact Name to Delete : ").strip().lower()
+#         if Name_to_Delete_Contact in contacts :
+#             del contacts[Name_to_Delete_Contact]
+#         else:
+#             print("Contact not Found")
+#     elif choice == 5:
+#         break
+#     else:
+#         print("Invalid Choice")
+
+
+# 17. [Intermediate] Function-Based Calculator
+
+# Create four separate functions named add(), subtract(), multiply(), and divide(). Each function should receive two numbers and return 
+# the result. Ask the user for two numbers and an operation (+, -, *, or /). Call the correct function based on the selected operation. 
+# Handle division by zero with an error message.
+
+def addition(a, b):
+    return a + b
+def subtraction(a,b):
+    return a - b
+def multiplication(a,b):
+    return a * b
+def division(a,b):
+    if(b != 0):
+        return a/b
     else:
-        print("Invalid Choice")
+        return "Cannot divide by zero"
+    
+num1 = float(input("Enter numberOne : "))
+num2 = float(input("Enter numberTwo : "))
+op = input("Enter operation (+, -, *, /): ").strip()
+
+if op == "+":
+    print (addition(num1,num2))
+elif op == "-":
+    print(subtraction(num1,num2))
+elif op == "*":
+    print(multiplication(num1,num2))
+elif op == "/":
+    print(division(num1,num2));
+else:
+    print("InValid Operator")
+    
