@@ -425,30 +425,64 @@ import string
 # the result. Ask the user for two numbers and an operation (+, -, *, or /). Call the correct function based on the selected operation. 
 # Handle division by zero with an error message.
 
-def addition(a, b):
-    return a + b
-def subtraction(a,b):
-    return a - b
-def multiplication(a,b):
-    return a * b
-def division(a,b):
-    if(b != 0):
-        return a/b
-    else:
-        return "Cannot divide by zero"
+# def addition(a, b):
+#     return a + b
+# def subtraction(a,b):
+#     return a - b
+# def multiplication(a,b):
+#     return a * b
+# def division(a,b):
+#     if(b != 0):
+#         return a/b
+#     else:
+#         return "Cannot divide by zero"
     
-num1 = float(input("Enter numberOne : "))
-num2 = float(input("Enter numberTwo : "))
-op = input("Enter operation (+, -, *, /): ").strip()
+# num1 = float(input("Enter numberOne : "))
+# num2 = float(input("Enter numberTwo : "))
+# op = input("Enter operation (+, -, *, /): ").strip()
 
-if op == "+":
-    print (addition(num1,num2))
-elif op == "-":
-    print(subtraction(num1,num2))
-elif op == "*":
-    print(multiplication(num1,num2))
-elif op == "/":
-    print(division(num1,num2));
-else:
-    print("InValid Operator")
-    
+# if op == "+":
+#     print (addition(num1,num2))
+# elif op == "-":
+#     print(subtraction(num1,num2))
+# elif op == "*":
+#     print(multiplication(num1,num2))
+# elif op == "/":
+#     print(division(num1,num2));
+# else:
+#     print("InValid Operator")
+
+
+# 18.Intermediate: 3×3 Matrix
+
+# Ask the user to enter nine integers and arrange them in a 3×3 matrix (three rows and three columns). Display the matrix, 
+# calculate the sum of each row and each column, and calculate the sum of the main diagonal from the top-left corner to the 
+# bottom-right corner. Use a nested list to represent the matrix.
+matrix = []
+
+for i in range(3):
+    row = []
+    for j in range(3):
+        val = float(input(f"Enter element [{i}][{j}]: "))
+        row.append(val)
+    matrix.append(row) 
+print("\n3x3 Matrix:")
+for row in matrix:
+    print(row)
+
+for i in range(3):
+    row_sum=0
+    for j in range(3):
+        row_sum += matrix[i][j]
+    print(f"Row {i} sum: {row_sum}");
+
+for j in range(3):
+    col_sum=0
+    for i in range(3):
+        col_sum += matrix[i][j]
+    print(f"Column {j} sum: {col_sum}");
+
+diagonal_sum = 0
+for i in range(3):
+    diagonal_sum += matrix[i][i]
+print(f"Diagonal sum {diagonal_sum}");
