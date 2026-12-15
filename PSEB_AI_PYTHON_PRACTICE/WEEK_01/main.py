@@ -453,36 +453,75 @@ import string
 #     print("InValid Operator")
 
 
-# 18.Intermediate: 3×3 Matrix
+# 18. [Intermediate] 3×3 Matrix
 
 # Ask the user to enter nine integers and arrange them in a 3×3 matrix (three rows and three columns). Display the matrix, 
 # calculate the sum of each row and each column, and calculate the sum of the main diagonal from the top-left corner to the 
 # bottom-right corner. Use a nested list to represent the matrix.
-matrix = []
 
-for i in range(3):
-    row = []
-    for j in range(3):
-        val = float(input(f"Enter element [{i}][{j}]: "))
-        row.append(val)
-    matrix.append(row) 
-print("\n3x3 Matrix:")
-for row in matrix:
-    print(row)
+# matrix = []
 
-for i in range(3):
-    row_sum=0
-    for j in range(3):
-        row_sum += matrix[i][j]
-    print(f"Row {i} sum: {row_sum}");
+# for i in range(3):
+#     row = []
+#     for j in range(3):
+#         val = float(input(f"Enter element [{i}][{j}]: "))
+#         row.append(val)
+#     matrix.append(row) 
+# print("\n3x3 Matrix:")
+# for row in matrix:
+#     print(row)
 
-for j in range(3):
-    col_sum=0
-    for i in range(3):
-        col_sum += matrix[i][j]
-    print(f"Column {j} sum: {col_sum}");
+# for i in range(3):
+#     row_sum=0
+#     for j in range(3):
+#         row_sum += matrix[i][j]
+#     print(f"Row {i} sum: {row_sum}");
 
-diagonal_sum = 0
-for i in range(3):
-    diagonal_sum += matrix[i][i]
-print(f"Diagonal sum {diagonal_sum}");
+# for j in range(3):
+#     col_sum=0
+#     for i in range(3):
+#         col_sum += matrix[i][j]
+#     print(f"Column {j} sum: {col_sum}");
+
+# diagonal_sum = 0
+# for i in range(3):
+#     diagonal_sum += matrix[i][i]
+# print(f"Diagonal sum {diagonal_sum}");
+
+# 19. [Intermediate] Bank Account System
+
+# Create a class named BankAccount with account_holder and balance attributes. Add deposit(), withdraw(), 
+# and show_balance() methods. The deposit method should add money only when the amount is positive. The 
+# withdrawal method should reject zero or negative amounts and should not allow a withdrawal greater than 
+# the current balance. Create an object and demonstrate these operations.
+
+class BankAccount:
+    def __init__(self, account_holder, balance):
+        self.account_holder = account_holder
+        self.balance = balance
+
+    def show_balance(self):
+        print(f"Account Holder: {self.account_holder} | Balance: {self.balance}")
+
+    def deposit(self , amount):
+        if amount > 0:
+            self.balance += amount
+            print (f"Deposited : {amount}")
+            print (f"Total Balance : {self.balance}")
+        else:
+            print("Deposit amount must be positive.")
+
+    def withdraw(self,amount):
+        if amount <=0 :
+            print("withdraw rejected please enter positve amount to widthraw")
+        elif amount > self.balance:
+            print("Insufficient funds in account")
+        else:
+            self.balance -= amount
+            print(f"Withdrew: {amount}")
+            print (f"Total Balance : {self.balance}")
+
+acc=BankAccount("Danish",2000)
+acc.show_balance()
+acc.deposit(7000)
+acc.withdraw(2000)
